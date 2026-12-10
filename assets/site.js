@@ -154,9 +154,9 @@ if (form) {
     event.preventDefault();
     const fields = new FormData(form);
     const availability = fields.get("availability").trim();
-    const subject = "GoAutomatic site estimate request";
+    const subject = "RunAutomatic site estimate request";
     const body = [
-      "Hello GoAutomatic,",
+      "Hello RunAutomatic,",
       "",
       "I'd like to request a site estimate for the following project.",
       "",
