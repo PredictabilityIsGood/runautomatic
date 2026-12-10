@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5fa">
+  <meta name="description" content="Plan a  site estimate for your home or business automation project. The estimate deposit is $300.">
+  <title> Site estimates | GoAutomatic</title>
+  <link rel="icon" href="/assets/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="GoAutomatic home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span><span class="brand-go">Go</span>Automatic</span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="/residential/">Residential</a><a href="/commercial/">Commercial</a><a href="/about/">About</a><a href="/contact/" aria-current="page">Contact</a></nav>
+    <a class="button header-cta" href="/contact/">Schedule an estimate</a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="shell intro contact-intro">
+  
+  <h1>Need an estimate?</h1>
+  <p>Share your project details first. We set aside time to visit you at your home or business.</p>
+  <p id="estimate-service-area"><strong>As of 2026, we only can service select parts of western and central Long Island and the New York tri-state area.</strong></p>
+  <p class="experience">Our team brings professional experience in software and firmware development and commercial electrical work.</p>
+</section>
+<section class="shell contact-grid" aria-label="Estimate request and deposit">
+  <div class="contact-form panel">
+    <h2>Prepare an estimate request</h2>
+    <p id="draft-note">Open a draft with your project details and availability in your default email app. Contact details are forthcoming, so the recipient field will be blank.</p>
+    <form id="quote-form" aria-describedby="draft-note estimate-service-area" hidden>
+      <div class="input-grid">
+        <label>Name<input name="name" autocomplete="name" maxlength="120" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      </div>
+      <label>Project type<select name="project" required><option value="">Select a project type</option><option value="residential">Residential</option><option value="commercial">Commercial</option></select></label>
+      <label>Project details<textarea name="details" rows="5" maxlength="4000" required placeholder="Include your site, current equipment, and what you want to automate."></textarea></label>
+      <label>Preferred  availability (optional)<input name="availability" maxlength="180" placeholder="For example, Saturday mornings"></label>
+      <button class="button primary" type="submit">Open email draft</button>
+      <p class="form-status" role="status"></p>
+    </form>
+    <noscript><p>Enable JavaScript to prepare an email draft from your estimate details.</p></noscript>
+  </div>
+  <aside class="deposit panel" aria-labelledby="deposit-title">
+    <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#document"/></svg></div>
+    <h2 id="deposit-title"> site estimate</h2>
+    <p class="price">$300</p>
+    <p class="deposit-label">deposit</p>
+    <p>During the visit, we review your existing equipment and controls, discuss what you want to automate, and gather what we need to prepare a quote.</p>
+  </aside>
+</section>
+</main>
+<footer class="footer"><div class="shell footer-inner">
+    <a class="brand" href="/" aria-label="GoAutomatic home"><span><span class="brand-go">Go</span>Automatic</span></a>
+    <nav aria-label="Footer"><a href="/residential/">Residential</a><a href="/commercial/">Commercial</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+</div></footer>
+</body>
+</html>

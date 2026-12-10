@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5fa">
+  <meta name="description" content="Connect sensors, lighting, climate controls, and voice assistants in one system.">
+  <title>Residential automation | GoAutomatic</title>
+  <link rel="icon" href="/assets/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/system-diagrams.css?v=cfe666d8b4">
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/system-diagrams.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="GoAutomatic home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span><span class="brand-go">Go</span>Automatic</span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="/residential/" aria-current="page">Residential</a><a href="/commercial/">Commercial</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+    <a class="button header-cta" href="/contact/">Schedule an estimate</a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="shell intro">
+  <h1>Residential automation</h1><p>Connect sensors, lighting, climate controls, and voice assistants in one system.</p>
+</section>
+<section class="shell detail" aria-labelledby="system-design">
+  <div class="section-heading"><h2 id="system-design">System design</h2></div>
+  <div class="system-layout residential">
+    <figure class="hero-figure system-figure residential" data-system-diagram="residential" data-scene="exterior">
+    <div class="figure-heading"><span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#circuit"/></svg>Example system plan</span></div>
+    <div class="system-art">
+      <canvas class="drawing-layer exterior-layer" data-exterior role="img"></canvas>
+      <canvas class="drawing-layer plan-layer" data-plan role="img" aria-hidden="true"></canvas>
+    </div>
+    <div class="diagram-controls">
+      <div class="segmented" role="group" aria-label="Drawing view"><button type="button" data-scene-select="exterior" aria-pressed="true">Exterior</button><button type="button" data-scene-select="plan" aria-pressed="false">System plan</button></div>
+      <span class="selection-key" aria-hidden="true">Equipment in this workflow</span>
+    </div>
+    <figcaption class="diagram-topology">
+      <ol aria-label="Logical data flow">
+        <li><span>Devices</span><small>Events + readings</small></li>
+        <li><span>Interfaces</span><small data-interfaces></small></li>
+        <li><span>Virtual hub</span><small>State + rules</small></li>
+        <li><span>Actions</span><small data-outputs></small></li>
+      </ol>
+    </figcaption>
+  </figure>
+    <div class="panel workflow-panel" data-workflow-panel></div>
+  </div>
+</section>
+<section class="shell detail" aria-labelledby="use-cases">
+  <div class="section-heading"><h2 id="use-cases">Use cases</h2></div>
+  <div class="explorer residential">
+    <div class="case-list" role="group" aria-label="Select a use case"><button type="button" data-case="0" aria-pressed="true" aria-controls="case-0"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sensor"/></svg></span><span>Sensors</span></button><button type="button" data-case="1" aria-pressed="false" aria-controls="case-1"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#bulb"/></svg></span><span>Lighting</span></button><button type="button" data-case="2" aria-pressed="false" aria-controls="case-2"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#voice"/></svg></span><span>Voice assistants</span></button><button type="button" data-case="3" aria-pressed="false" aria-controls="case-3"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#thermo"/></svg></span><span>Climate</span></button></div>
+    <div class="cases" aria-live="polite">
+      <article class="scenario" id="case-0">
+        <div class="scenario-copy"><h3 id="residential-case-title-0">Water leak alerts</h3><p>A sensor under the sink checks whether moisture persists before the system sends an alert.</p></div>
+        <figure class="flow" aria-labelledby="residential-case-title-0">
+          <ol class="flow-steps">
+            <li class="flow-start"><div class="flow-node"><span class="step-label">Trigger</span><strong>Under-sink sensor detects moisture</strong></div></li>
+            <li class="flow-decision">
+              <div class="flow-node flow-check"><span class="step-label">Decision</span><strong>Is water still present after a recheck?</strong></div>
+              <ul class="flow-branches">
+                <li class="flow-branch">
+                  <div class="flow-node flow-check"><span class="step-label">Yes</span><strong>Send a leak alert. Is an automatic shutoff valve connected?</strong></div>
+                  <ul class="flow-outcomes">
+                    <li><span class="step-label">Yes</span><span>Request valve closure and show whether it closed.</span></li>
+                    <li><span class="step-label">No</span><span>Tell the resident which sensor tripped so they can check the sink.</span></li>
+                  </ul>
+                </li>
+                <li class="flow-branch"><div class="flow-node"><span class="step-label">No</span><span>Record the reading and keep monitoring.</span></div></li>
+              </ul>
+            </li>
+          </ol>
+        </figure>
+      </article>
+      <article class="scenario" id="case-1" hidden>
+        <div class="scenario-copy"><h3 id="residential-case-title-1">Motion-activated path lights</h3><p>Hallway lighting responds to motion, daylight, and the active lighting scene.</p></div>
+        <figure class="flow" aria-labelledby="residential-case-title-1">
+          <ol class="flow-steps">
+            <li class="flow-start"><div class="flow-node"><span class="step-label">Trigger</span><strong>Hallway motion sensor detects movement</strong></div></li>
+            <li class="flow-decision">
+              <div class="flow-node flow-check"><span class="step-label">Decision</span><strong>Is the hallway dim enough to need lighting?</strong></div>
+              <ul class="flow-branches">
+                <li class="flow-branch">
+                  <div class="flow-node flow-check"><span class="step-label">Yes</span><strong>Is the nighttime scene active?</strong></div>
+                  <ul class="flow-outcomes">
+                    <li><span class="step-label">Yes</span><span>Turn on low-level path lights until the hallway clears.</span></li>
+                    <li><span class="step-label">No</span><span>Use the normal hallway lighting scene and vacancy timer.</span></li>
+                  </ul>
+                </li>
+                <li class="flow-branch"><div class="flow-node"><span class="step-label">No</span><span>Leave the lights in their current state.</span></div></li>
+              </ul>
+            </li>
+          </ol>
+        </figure>
+      </article>
+      <article class="scenario" id="case-2" hidden>
+        <div class="scenario-copy"><h3 id="residential-case-title-2">Bedtime scene</h3><p>A voice command dims the hallway while occupancy sensors govern when the living room lights switch off.</p></div>
+        <figure class="flow" aria-labelledby="residential-case-title-2">
+          <ol class="flow-steps">
+            <li class="flow-start"><div class="flow-node"><span class="step-label">Trigger</span><strong>Voice assistant receives the bedtime command</strong></div></li>
+            <li class="flow-decision">
+              <div class="flow-node flow-check"><span class="step-label">Decision</span><strong>Is anyone still in the living room?</strong></div>
+              <ul class="flow-branches">
+                <li class="flow-branch">
+                  <div class="flow-node flow-check"><span class="step-label">Yes</span><strong>Dim the hallway and wait. Does the living room clear during the wait?</strong></div>
+                  <ul class="flow-outcomes">
+                    <li><span class="step-label">Yes</span><span>Switch off the living room lights.</span></li>
+                    <li><span class="step-label">No</span><span>Keep the living room lights on.</span></li>
+                  </ul>
+                </li>
+                <li class="flow-branch"><div class="flow-node"><span class="step-label">No</span><span>Dim the hallway and switch off the living room lights.</span></div></li>
+              </ul>
+            </li>
+          </ol>
+        </figure>
+      </article>
+      <article class="scenario" id="case-3" hidden>
+        <div class="scenario-copy"><h3 id="residential-case-title-3">Away temperature schedule</h3><p>The thermostat checks how long the home has been empty and respects an active manual hold.</p></div>
+        <figure class="flow" aria-labelledby="residential-case-title-3">
+          <ol class="flow-steps">
+            <li class="flow-start"><div class="flow-node"><span class="step-label">Trigger</span><strong>Presence sensors report that the home is empty</strong></div></li>
+            <li class="flow-decision">
+              <div class="flow-node flow-check"><span class="step-label">Decision</span><strong>Has the home stayed empty past the configured delay?</strong></div>
+              <ul class="flow-branches">
+                <li class="flow-branch">
+                  <div class="flow-node flow-check"><span class="step-label">Yes</span><strong>Is there an active thermostat hold?</strong></div>
+                  <ul class="flow-outcomes">
+                    <li><span class="step-label">Yes</span><span>Keep the setpoint selected by the resident.</span></li>
+                    <li><span class="step-label">No</span><span>Apply the away setpoint until someone returns.</span></li>
+                  </ul>
+                </li>
+                <li class="flow-branch"><div class="flow-node"><span class="step-label">No</span><span>Keep the occupied temperature schedule.</span></div></li>
+              </ul>
+            </li>
+          </ol>
+        </figure>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="shell detail" id="technology" aria-labelledby="technology-title">
+  <div class="section-heading"><h2 id="technology-title">Platforms and device connections</h2></div>
+  <div class="technology-grid">
+    <article class="panel">
+      <h3>Connections and protocols</h3>
+      <dl class="technology-list">
+        <div><dt>Wireless mesh</dt><dd>Zigbee, Z-Wave mesh, and Thread</dd></div>
+        <div><dt>Other wireless connections</dt><dd>Wi-Fi and Bluetooth, including Bluetooth Low Energy</dd></div>
+        <div><dt>Wired interfaces</dt><dd>Ethernet and serial connections such as RS-232, RS-485, and USB serial</dd></div>
+        <div><dt>Application protocols and integrations</dt><dd>Matter over Thread, Wi-Fi, or Ethernet, plus MQTT, Modbus, HTTP APIs, and webhooks</dd></div>
+      </dl>
+    </article>
+    <article class="panel">
+      <h3>Automation platforms</h3>
+      <dl class="technology-list">
+        <div><dt>Platforms we’ve worked with</dt><dd>Home Assistant, Google Home, and Samsung SmartThings</dd></div>
+        <div><dt>Other common platforms</dt><dd>Apple Home (HomeKit), Amazon Alexa, openHAB, Hubitat Elevation, and Homey Pro</dd></div>
+      </dl>
+      <p class="technology-note">If you already use a hub or voice assistant, include its make and model in your project details.</p>
+    </article>
+    <article class="panel technology-wide">
+      <h3>What Home Assistant can connect</h3>
+      <dl class="technology-list integration-list">
+        <div><dt>Lighting and shades</dt><dd>Bulbs, dimmers, relays, and motorized shades. Examples include Philips Hue, Lutron Caséta, and Shelly.</dd></div>
+        <div><dt>Sensors and access</dt><dd>Motion, presence, leak, door and window sensors, smart locks, cameras, and doorbells such as UniFi Protect devices.</dd></div>
+        <div><dt>Climate and air quality</dt><dd>Thermostats such as ecobee, plus fans, heat pumps, and air quality monitors.</dd></div>
+        <div><dt>Energy and power</dt><dd>Smart plugs, power meters, solar inverters, batteries, and EV chargers.</dd></div>
+        <div><dt>Media and notifications</dt><dd>Speakers such as Sonos, TVs, dashboards, and mobile alerts.</dd></div>
+        <div><dt>Outdoor and appliances</dt><dd>Irrigation controllers such as Rain Bird, robot vacuums such as Roborock, and connected appliances.</dd></div>
+      </dl>
+      <p class="technology-note">Compatibility depends on the device model and firmware. Some devices need a bridge, radio adapter, or vendor account.</p>
+      <p class="technology-note"><a class="text-link" href="https://www.home-assistant.io/integrations/">Browse the Home Assistant integration directory</a></p>
+    </article>
+  </div>
+</section>
+<section class="shell quote-strip" aria-label="Project quotes"><div><h2>Plan your residential project</h2><p>List the equipment you already have and the routines you want to automate.</p></div><a class="button primary" href="/contact/?project=residential">Schedule an estimate</a></section>
+</main>
+<footer class="footer"><div class="shell footer-inner">
+    <a class="brand" href="/" aria-label="GoAutomatic home"><span><span class="brand-go">Go</span>Automatic</span></a>
+    <nav aria-label="Footer"><a href="/residential/">Residential</a><a href="/commercial/">Commercial</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+</div></footer>
+</body>
+</html>
