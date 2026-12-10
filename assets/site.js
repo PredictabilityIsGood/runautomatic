@@ -170,7 +170,7 @@ if (form) {
       "",
       "Site estimate deposit: $300",
     ].join("\n").replace(/\r?\n/g, "\r\n");
-    const email = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const email = `${form.action}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     form.querySelector(".form-status").textContent = "If no draft opens, check your default email app and try again.";
     window.location.href = email;
   });
